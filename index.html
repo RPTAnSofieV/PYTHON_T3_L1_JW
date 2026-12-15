@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toets Python</title>
+<meta name="claude:search" content="Online toetsomgeving voor Python. Leerlingen lezen de opgave, schrijven en testen hun code in de browser en dienen pas op het einde in. Bij het indienen wordt de code automatisch verbeterd en volgt een pdf. Vragen staan in een apart bestand en zijn eenvoudig uit te breiden.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/stijl.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <h1>Toets Python · <span id="titel"></span></h1>
+  <div class="meta"><span id="wie">Nog niet gestart</span><span>Score op <b id="totaal"></b></span><span id="pyst">Python laden…</span></div>
+</div></header>
+
+<main>
+<div id="configerr" class="configerr" role="alert" hidden></div>
+
+<section class="start" id="start">
+  <h2>Voor je begint</h2>
+  <p>Je leerkracht geeft je een startcode. Zonder die code kan je de toets niet starten.</p>
+  <p>Je maakt <span id="aantal"></span> programma’s. Bij elke opdracht lees je de opgave, schrijf je je code en test je ze met de knop <b>Uitvoeren</b>. Je kan zo vaak testen als je wil.</p>
+  <ul>
+    <li>Wat de gebruiker intypt, zet je in het vak <b>Invoer</b>: één antwoord per regel.</li>
+    <li>Je code wordt automatisch bewaard in deze browser. Herlaad de pagina dus gerust.</li>
+    <li>Is een opdracht helemaal juist, dan kleurt ze groen in het overzicht.</li>
+    <li>Pas als je op <b>Indienen</b> drukt, wordt je code verbeterd. Daarna kan je niets meer wijzigen en bewaar je je toets als pdf.</li>
+    <li>Je mag geen internet en geen AI gebruiken.</li>
+  </ul>
+  <div class="row2">
+    <div><label for="nm">Voornaam en achternaam</label><br><input type="text" id="nm" autocomplete="off"></div>
+    <div><label for="kl">Klas</label><br><input type="text" id="kl" autocomplete="off"></div>
+    <div><label for="cd">Startcode van je leerkracht</label><br><input type="text" id="cd" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+  </div>
+  <div><button class="btn" id="go" type="button">Start de toets</button></div>
+  <div class="err" id="starterr" role="status"></div>
+</section>
+
+<section class="exam" id="exam" hidden>
+  <nav class="nav" id="nav" aria-label="Opdrachten"></nav>
+  <div id="exwrap"></div>
+</section>
+
+<section id="dialog" hidden></section>
+<section id="report" class="rep" hidden></section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<!-- 1. Instellingen van de toets (titel, startcode, ...) -->
+<script src="js/instellingen.js"></script>
+<!-- 2. De opdrachten. Nieuwe vragen voeg je hier toe. -->
+<script src="js/vragen.js"></script>
+<!-- 3. Vaste onderdelen: hier hoef je normaal niets aan te veranderen. -->
+<script src="js/afbeeldingen.js"></script>
+<script src="js/verbeteren.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
